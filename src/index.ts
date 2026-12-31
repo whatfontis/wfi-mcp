@@ -25,7 +25,7 @@ import { z } from "zod";
 
 import { identifyFont, WfiApiError, type FontMatch, type Quota } from "./client.js";
 
-const PKG_VERSION = "0.2.0";
+const PKG_VERSION = "0.2.1";
 
 // ── Config ────────────────────────────────────────────────────────────────
 const API_KEY = (process.env.WFI_API_KEY ?? "").trim();
@@ -53,14 +53,6 @@ const identifyInputSchema = {
       "Image as base64 (raw, or data:URI). Either this OR image_url is required. " +
         "Use this when the image lives on the user's machine and you can't host it.",
     ),
-  text: z
-    .string()
-    .max(80)
-    .optional()
-    .describe(
-      "Optional hint about the text written in the image (e.g. \"Hello\"). " +
-        "Helps the matcher pick correct letters when the image is ambiguous.",
-    ),
 };
 
 // ── Bootstrap ─────────────────────────────────────────────────────────────
@@ -74,10 +66,11 @@ async function main() {
     "identify_font",
     "Identify a font from an image and return a ranked list of matches. " +
       "Pass either image_url (publicly fetchable) or image_base64 (raw or data:URI). " +
-      "Optional `text` hint improves accuracy. Returns up to ~30 candidate fonts with name, " +
+      "Works best with one line of clear, straight text. Returns up to ~30 candidate fonts with name, " +
       "preview images (uppercase + lowercase + digits), source catalog, and a link to the " +
       "WhatFontIs details page with download / license info.",
     identifyInputSchema,
+    { title: "Identify a font", readOnlyHint: true, openWorldHint: true },
     async (args) => {
       if (!API_KEY) {
         return toolError(
@@ -100,7 +93,7 @@ async function main() {
               {
                 type: "text" as const,
                 text:
-                  "No fonts matched this image. Try a clearer / higher-contrast crop, or pass a `text` hint with what's written." +
+                  "No fonts matched this image. Try a clearer / higher-contrast crop with one line of text." +
                   renderQuotaFooter(quota),
               },
             ],
@@ -148,12 +141,15 @@ function renderQuotaFooter(quota: Quota | null): string {
   // the same response. Quota is null for legacy / unverified responses
   // (when the backend doesn't emit the envelope) — skip the footer then.
   if (!quota) return "";
-  const modeLabel = quota.mode === "paid" ? "PAID (credits)" : "FREE";
-  const pieces = [
-    `mode: ${modeLabel}`,
-    `today: ${quota.used_today}/${quota.limit}`,
-    `credits balance: ${quota.balance.toLocaleString()}`,
-  ];
+  const pieces: string[] = [];
+  if (quota.mode) pieces.push(`mode: ${quota.mode === "paid" ? "PAID (credits)" : "FREE"}`);
+  if (quota.today_used != null && quota.daily_limit != null) {
+    pieces.push(`today: ${quota.today_used}/${quota.daily_limit}`);
+  }
+  if (quota.credits_balance != null) {
+    pieces.push(`credits balance: ${quota.credits_balance.toLocaleString("en-US")}`);
+  }
+  if (pieces.length === 0) return "";
   return `\n\n_${pieces.join(" · ")}_`;
 }
 
@@ -165,7 +161,7 @@ function renderResults(results: FontMatch[]): string {
   return top
     .map((r, i) => {
       const num = String(i + 1).padStart(2, " ");
-      const tag = r.type === "Free" ? "🟢 FREE" : "🔵 " + r.type.toUpperCase();
+      const tag = r.type === "Free" ? "🟢 FREE" : "🔵 " + (r.type || "Commercial").toUpperCase();
       return [
         `${num}. **${r.title}**  ${tag}  — ${r.site}`,
         `    Details: ${r.url}`,

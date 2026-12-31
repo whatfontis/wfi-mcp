@@ -37,12 +37,12 @@ export interface FontMatch {
 }
 
 export interface Quota {
-  mode: "free" | "paid";
-  used_today: number;
-  limit: number;
-  free_remaining: number;
-  balance: number;
-  credits_per_usd: number;
+  // Every field is optional: a missing one must never hide the font matches.
+  mode?: string;
+  today_used?: number;
+  daily_limit?: number;
+  credits_balance?: number;
+  credits_per_usd?: number;
 }
 
 export interface IdentifyResult {

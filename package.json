@@ -1,6 +1,7 @@
 {
   "name": "@whatfontis/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "mcpName": "com.whatfontis/font-finder",
   "description": "MCP server for WhatFontIs — identify fonts from images inside Claude Desktop, Claude Code, Cursor, and any other MCP-compatible AI client.",
   "type": "module",
   "main": "dist/index.js",
@@ -45,7 +46,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

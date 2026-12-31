@@ -2,12 +2,19 @@
 
 > Identify any font from inside Claude, Cursor, Claude Code, or any other MCP-compatible AI client.
 
-This is the official [Model Context Protocol](https://modelcontextprotocol.io) server for [WhatFontIs](https://www.whatfontis.com). It plugs the WhatFontIs font-identification API into your AI workflow — just attach an image (or paste a URL) and ask "what font is this?".
+This is the official [Model Context Protocol](https://modelcontextprotocol.io) server for [WhatFontIs](https://www.whatfontis.com). It plugs the WhatFontIs font-identification API into your AI workflow — give the address of a picture and ask "what font is this?".
+
+**No key?** Use the hosted server instead. Add this address to your AI client as a remote MCP server (streamable HTTP, no account needed, shared limits):
+
+```
+https://www.whatfontis.com/api2/chatgpt/mcp.php
+```
+
+This package is for your own API key and its daily quota.
 
 ```
 ─── you, in Claude ───
-What font is this?
-[attached image: hand-drawn letters reading "Lettering"]
+What font is this? https://example.com/lettering.png
 
 ─── Claude calls the tool, gets back ───
 Found 28 font matches (ordered by similarity):
@@ -49,13 +56,12 @@ Open Settings → Developer → Edit Config (or open `claude_desktop_config.json
 }
 ```
 
-Save, restart Claude Desktop, and ask "what font is this?" with an image attached.
+Save, restart Claude Desktop, and ask "what font is this?" with the address of a picture. A picture attached to the chat may not reach a server that runs on your computer.
 
 #### Claude Code
 
 ```bash
-claude mcp add whatfontis npx @whatfontis/mcp \
-  -e WFI_API_KEY=wfi_mcp_YOUR_KEY_HERE
+claude mcp add whatfontis -e WFI_API_KEY=wfi_mcp_YOUR_KEY_HERE -- npx -y @whatfontis/mcp
 ```
 
 #### Cursor
@@ -76,7 +82,8 @@ Identify a font from an image and return a ranked list of matches.
 | --- | --- | --- |
 | `image_url` | string (URL) | Publicly fetchable PNG / JPG / WebP. **Either this or `image_base64` required.** |
 | `image_base64` | string | Image as base64 (raw or `data:image/...;base64,...` data-URI). |
-| `text` | string (≤ 80 chars) | Optional. The text written in the image. Improves match accuracy. |
+
+Works best with one line of clear, straight text.
 
 Returns up to ~30 candidate fonts, each with:
 - `title` — font name
@@ -91,6 +98,16 @@ Returns up to ~30 candidate fonts, each with:
 | --- | --- | --- |
 | `WFI_API_KEY` | _(required)_ | Generate at <https://www.whatfontis.com/credits.html> |
 | `WFI_BASE_URL` | `https://www.whatfontis.com` | Override for self-hosted clones or staging. |
+
+## Try it on Glama
+
+[![WhatFontIs MCP server](https://glama.ai/mcp/servers/whatfontis/wfi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/whatfontis/wfi-mcp)
+
+On the [Glama listing](https://glama.ai/mcp/servers/whatfontis/wfi-mcp) you can see the tool, check its quality score and test the server online before you install it.
+
+## Changes
+
+- **0.2.1**: fixed `identify_font` failing with "Cannot read properties of undefined (reading 'toLocaleString')" after a successful search. Removed the `text` parameter, which had no effect.
 
 ## Local development
 
