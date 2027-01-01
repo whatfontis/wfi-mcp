@@ -142,6 +142,11 @@ WFI_API_KEY=wfi_mcp_xxx node dist/index.js
 | Pay-as-you-go | $1 = 1,000 credits | Used only after free quota is exhausted. Credits never expire. |
 | Enterprise | Custom | 100k+ requests / month, SLA, custom licensing — [contact us](https://www.whatfontis.com/contact-api.html) |
 
+## Privacy and commission
+
+- How we handle the pictures you send: <https://www.whatfontis.com/terms.html#plugin-images>
+- We earn a commission on some font purchases made through links on our font pages. This does not change the order of the matches.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).

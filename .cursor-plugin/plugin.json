@@ -1,5 +1,6 @@
 {
   "name": "whatfontis",
+  "displayName": "WhatFontIs",
   "version": "0.2.1",
   "description": "Identify fonts from an image and get matching free and commercial fonts, with links. No account needed.",
   "author": {
