@@ -68,9 +68,17 @@ claude mcp add whatfontis -e WFI_API_KEY=wfi_mcp_YOUR_KEY_HERE -- npx -y @whatfo
 
 Open `~/.cursor/mcp.json` (or Settings → MCP → Add new server) and paste the same JSON block as the Claude Desktop one above.
 
+#### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/whatfontis/wfi-mcp
+```
+
+This connects the hosted server. No key needed.
+
 #### Cline / Continue / others
 
-Any MCP client that supports stdio servers works. Add a server with command `npx -y @whatfontis/mcp` and env var `WFI_API_KEY`.
+Any MCP client that supports stdio servers works. Add a server with command `npx -y @whatfontis/mcp` and env var `WFI_API_KEY`. For the hosted server and steps for AI agents, see [llms-install.md](./llms-install.md).
 
 ## The tool
 

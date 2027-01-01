@@ -1,0 +1,14 @@
+{
+  "name": "whatfontis",
+  "version": "0.2.1",
+  "description": "Identify fonts from an image and get matching free and commercial fonts, with links. No account needed.",
+  "author": {
+    "name": "WhatFontIs",
+    "email": "alex@whatfontis.com"
+  },
+  "homepage": "https://www.whatfontis.com/mcp.html",
+  "repository": "https://github.com/whatfontis/wfi-mcp",
+  "license": "MIT",
+  "keywords": ["fonts", "font-identification", "typography", "design", "mcp"],
+  "logo": "assets/logo.png"
+}
